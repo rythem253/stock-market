@@ -11,5 +11,4 @@ def current_holding():
         row = conn.execute("Select symbol, amount From holdings").fetchall()
         if not row:
             return "No Holdings"
-    return row[0][1]
-
+    return row[0]

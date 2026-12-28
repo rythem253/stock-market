@@ -21,12 +21,12 @@ def apiCall(symbol):
             price = raw_data['c']
             print(price)
             insert_price(price)
-            time.sleep(30)
+            time.sleep(4)
         except FinnhubAPIException as e:
             if e.status_code == 429:
                 print("Rate limit exceded")
-                time.sleep(30)
+                time.sleep(2)
 
 if __name__ == "__main__":
-    
+
     apiCall("NVDA")

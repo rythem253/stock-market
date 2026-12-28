@@ -15,7 +15,7 @@ def price_storage():
                 id        INTEGER PRIMARY KEY AUTOINCREMENT,
                 price     REAL NOT NULL,
                 timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-            )  
+            )
         """)
 
 def current_cash():
@@ -57,6 +57,7 @@ def trade_history():
                 amount    INTEGER NOT NULL CHECK (amount > 0)
             )
         """)
+
 
 def insert_price(price):
     with closing(get_conn()) as conn, conn:
