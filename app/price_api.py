@@ -21,7 +21,7 @@ def apiCall(symbol):
             price = raw_data['c']
             print(price)
             insert_price(price)
-            time.sleep(4)
+            time.sleep(30)
         except FinnhubAPIException as e:
             if e.status_code == 429:
                 print("Rate limit exceded")

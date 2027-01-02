@@ -7,8 +7,6 @@ def get_cash():
     return row[0]
 
 def current_holding():
-    with closing(get_conn()) as conn:
-        row = conn.execute("Select symbol, amount From holdings").fetchall()
-        if not row:
-            return "No Holdings"
-    return row[0]
+    with closing(get_conn()) as conn:                                # open the database, close it afterwards
+        row = conn.execute("SELECT amount FROM holdings").fetchone() # get the first row's amount
+    return row[0] if row else 0                                      # return the number, or 0 if no row
